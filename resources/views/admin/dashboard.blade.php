@@ -420,7 +420,7 @@
                 <span>Data Speaker</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.ticket-categories.index') }}">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
