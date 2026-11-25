@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,7 +6,7 @@
     <title>Detail Kategori Tiket</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
         :root {
@@ -36,49 +35,45 @@
             min-height: 100vh;
         }
 
+        /* SIDEBAR - SAMA DENGAN DASHBOARD */
         .sidebar {
             width: 245px;
             background: white;
             padding: 28px 20px;
             border-right: 1px solid var(--line);
-            position: fixed;
-            height: 100vh;
             display: flex;
             flex-direction: column;
-            z-index: 10;
+            position: fixed;
+            height: 100vh;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 11px;
-            margin-bottom: 42px;
+            gap: 12px;
+            margin-bottom: 45px;
+            font-size: 17px;
+            font-weight: 800;
         }
 
         .logo-box {
-            width: 38px;
-            height: 38px;
             background: var(--black);
             color: var(--green);
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 23px;
-            font-weight: 800;
-        }
-
-        .logo-text {
-            font-size: 14px;
-            font-weight: 800;
         }
 
         .menu-title {
-            font-size: 10px;
             color: var(--gray);
+            font-size: 10px;
             font-weight: 700;
-            letter-spacing: 1px;
-            margin: 0 0 13px 10px;
+            letter-spacing: 1.3px;
+            margin: 0 0 15px 10px;
         }
 
         .menu {
@@ -88,75 +83,55 @@
         }
 
         .menu a {
+            text-decoration: none;
+            color: #666;
+            padding: 13px 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             gap: 13px;
-            padding: 12px 13px;
-            text-decoration: none;
-            color: #626762;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            border-radius: 9px;
-            transition: .2s;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: var(--green);
+            color: var(--black);
         }
 
         .menu a i {
             font-size: 17px;
         }
 
-        .menu a:hover,
-        .menu a.active {
-            background: #e9f9ee;
-            color: var(--green-dark);
-        }
-
         .sidebar-bottom {
             margin-top: auto;
         }
 
-        .sidebar-bottom a {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 12px 13px;
-            text-decoration: none;
-            color: #626762;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 9px;
-            transition: .2s;
-        }
-
-        .sidebar-bottom a:hover {
-            background: #f1f1f1;
-        }
-
-        .sidebar-bottom form {
-            margin-top: 7px;
-        }
-
-        .logout-btn {
+        .logout {
             width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 12px 13px;
             border: none;
             background: white;
-            color: #626762;
+            color: #666;
+            padding: 13px 12px;
+            text-align: left;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            border-radius: 9px;
             cursor: pointer;
-            transition: .2s;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-radius: 8px;
         }
 
-        .logout-btn:hover {
-            background: #fff0f0;
-            color: #e53935;
+        .logout:hover {
+            background: #ef4444;
+            color: white;
         }
 
+        /* MAIN */
         .main {
             margin-left: 245px;
             width: calc(100% - 245px);
@@ -167,7 +142,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 32px;
+            margin-bottom: 35px;
         }
 
         .topbar h1 {
@@ -184,76 +159,79 @@
         .profile {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 12px;
             background: white;
-            padding: 9px 14px;
-            border-radius: 12px;
+            padding: 9px 15px;
+            border-radius: 10px;
             border: 1px solid var(--line);
         }
 
-        .avatar {
-            width: 36px;
-            height: 36px;
+        .profile-avatar {
+            width: 35px;
+            height: 35px;
             background: var(--green);
-            color: white;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
             font-weight: 800;
-            font-size: 14px;
         }
 
         .profile-info strong {
             display: block;
-            font-size: 11px;
+            font-size: 12px;
         }
 
         .profile-info span {
-            display: block;
             font-size: 10px;
             color: var(--gray);
-            margin-top: 3px;
+        }
+
+        /* DETAIL KATEGORI TIKET */
+        .section-heading {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 17px;
         }
 
         .detail-card {
             background: white;
             border: 1px solid var(--line);
-            border-radius: 15px;
-            padding: 30px;
+            border-radius: 12px;
+            overflow: hidden;
         }
 
-        .detail-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 22px;
+        .detail-header {
+            padding: 22px;
             border-bottom: 1px solid var(--line);
-            margin-bottom: 25px;
         }
 
-        .detail-heading h2 {
-            font-size: 17px;
+        .detail-header h2 {
+            font-size: 15px;
             font-weight: 800;
         }
 
-        .detail-heading p {
-            font-size: 11px;
+        .detail-header p {
             color: var(--gray);
+            font-size: 11px;
             margin-top: 7px;
+        }
+
+        .detail-body {
+            padding: 25px 22px;
         }
 
         .detail-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 25px;
+            gap: 20px;
         }
 
         .detail-item {
-            padding: 18px;
+            padding: 20px;
             border: 1px solid var(--line);
             border-radius: 10px;
-            background: #fff;
+            background: white;
         }
 
         .detail-item.full {
@@ -287,14 +265,14 @@
             display: flex;
             justify-content: flex-end;
             gap: 12px;
-            margin-top: 28px;
+            margin-top: 25px;
             padding-top: 22px;
             border-top: 1px solid var(--line);
         }
 
         .btn {
             padding: 12px 20px;
-            border-radius: 9px;
+            border-radius: 8px;
             text-decoration: none;
             font-family: inherit;
             font-size: 11px;
@@ -302,6 +280,9 @@
             cursor: pointer;
             transition: .2s;
             border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
         }
 
         .btn-back {
@@ -311,9 +292,9 @@
         }
 
         .btn-back:hover {
-            background: #fff0f0;
-            color: #e53935;
-            border-color: #e53935;
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
         }
 
         .btn-edit {
@@ -326,40 +307,40 @@
             color: white;
         }
 
+        /* RESPONSIVE - SAMA DENGAN DASHBOARD */
         @media (max-width: 1000px) {
             .main {
-                padding: 30px 25px;
+                padding: 28px 25px;
             }
         }
 
         @media (max-width: 650px) {
             .sidebar {
                 width: 70px;
-                padding: 25px 10px;
-            }
-
-            .logo-text,
-            .menu-title,
-            .menu a span,
-            .sidebar-bottom span {
-                display: none;
+                padding: 20px 10px;
             }
 
             .logo {
                 justify-content: center;
             }
 
+            .logo span,
+            .menu-title,
+            .menu a span,
+            .logout span {
+                display: none;
+            }
+
             .menu a,
-            .sidebar-bottom a,
-            .logout-btn {
+            .logout {
                 justify-content: center;
-                padding: 13px 5px;
+                padding: 14px 5px;
             }
 
             .main {
                 margin-left: 70px;
                 width: calc(100% - 70px);
-                padding: 25px 15px;
+                padding: 22px 15px;
             }
 
             .detail-grid {
@@ -370,12 +351,16 @@
                 grid-column: auto;
             }
 
+            .topbar h1 {
+                font-size: 20px;
+            }
+
             .profile-info {
                 display: none;
             }
 
-            .detail-card {
-                padding: 20px;
+            .detail-actions {
+                flex-wrap: wrap;
             }
         }
     </style>
@@ -389,7 +374,7 @@
 
         <div class="logo">
             <div class="logo-box">e.</div>
-            <div class="logo-text">Event Management</div>
+            <span>Event Management</span>
         </div>
 
         <div class="menu-title">MENU UTAMA</div>
@@ -421,19 +406,24 @@
             </a>
         </nav>
 
+        <!-- PROFILE DAN LOGOUT -->
         <div class="sidebar-bottom">
-            <a href="{{ route('profile.edit') }}">
-                <i class="bi bi-person"></i>
-                <span>Profile</span>
-            </a>
 
-            <form method="POST" action="{{ route('logout') }}">
+            <nav class="menu">
+                <a href="{{ route('profile.edit') }}">
+                    <i class="bi bi-person"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="logout-btn">
-                    <i class="bi bi-box-arrow-right"></i>
+                <button type="submit" class="logout">
+                    <i class="bi bi-box-arrow-left"></i>
                     <span>Keluar</span>
                 </button>
             </form>
+
         </div>
 
     </aside>
@@ -448,7 +438,7 @@
             </div>
 
             <div class="profile">
-                <div class="avatar">
+                <div class="profile-avatar">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </div>
 
@@ -459,57 +449,63 @@
             </div>
         </div>
 
+        <h2 class="section-heading">Informasi Kategori Tiket</h2>
+
         <div class="detail-card">
 
-            <div class="detail-heading">
-                <div>
-                    <h2>Informasi Kategori Tiket</h2>
-                    <p>Rincian kategori tiket yang telah terdaftar.</p>
-                </div>
+            <div class="detail-header">
+                <h2>Detail Kategori Tiket</h2>
+                <p>Rincian kategori tiket yang telah terdaftar.</p>
             </div>
 
-            <div class="detail-grid">
+            <div class="detail-body">
 
-                <div class="detail-item">
-                    <label>Nama Event</label>
-                    <p>{{ $category->event->nama_event ?? 'Belum tersedia' }}</p>
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <label>Nama Event</label>
+                        <p>{{ $category->event->nama_event ?? 'Belum tersedia' }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Tipe Tiket</label>
+                        <p>{{ $category->tipe_tiket }}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Harga Tiket</label>
+                        <p class="price">
+                            Rp {{ number_format($category->harga, 0, ',', '.') }}
+                        </p>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Kuota Tiket</label>
+                        <p>{{ number_format($category->kuota, 0, ',', '.') }} Tiket</p>
+                    </div>
+
+                    <div class="detail-item full">
+                        <label>Benefit Tiket</label>
+                        <p>{{ $category->benefit ?: 'Tidak ada benefit tambahan.' }}</p>
+                    </div>
+
                 </div>
 
-                <div class="detail-item">
-                    <label>Tipe Tiket</label>
-                    <p>{{ $category->tipe_tiket }}</p>
-                </div>
+                <div class="detail-actions">
 
-                <div class="detail-item">
-                    <label>Harga Tiket</label>
-                    <p class="price">
-                        Rp {{ number_format($category->harga, 0, ',', '.') }}
-                    </p>
-                </div>
+                    <a href="{{ route('admin.ticket-categories.index') }}" class="btn btn-back">
+                        <i class="bi bi-arrow-left"></i>
+                        Kembali
+                    </a>
 
-                <div class="detail-item">
-                    <label>Kuota Tiket</label>
-                    <p>{{ number_format($category->kuota, 0, ',', '.') }} Tiket</p>
-                </div>
+                    <a href="{{ route('admin.ticket-categories.edit', $category->id) }}" class="btn btn-edit">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit Kategori
+                    </a>
 
-                <div class="detail-item full">
-                    <label>Benefit Tiket</label>
-                    <p>{{ $category->benefit ?: 'Tidak ada benefit tambahan.' }}</p>
                 </div>
 
             </div>
-
-            <div class="detail-actions">
-                <a href="{{ route('admin.ticket-categories.index') }}" class="btn btn-back">
-                    Kembali
-                </a>
-
-                <a href="{{ route('admin.ticket-categories.edit', $category->id) }}" class="btn btn-edit">
-                    <i class="bi bi-pencil-square"></i>
-                    Edit Kategori
-                </a>
-            </div>
-
         </div>
 
     </main>
