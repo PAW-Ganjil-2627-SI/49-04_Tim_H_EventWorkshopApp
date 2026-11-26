@@ -35,7 +35,7 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR */
+        
         .sidebar {
             width: 245px;
             background: white;
@@ -131,7 +131,7 @@
             color: white;
         }
 
-        /* MAIN */
+        
         .main {
             margin-left: 245px;
             width: calc(100% - 245px);
@@ -187,7 +187,7 @@
             color: var(--gray);
         }
 
-        /* WELCOME */
+        
         .welcome {
             background: var(--black);
             color: white;
@@ -232,7 +232,7 @@
             margin-bottom: 12px;
         }
 
-        /* SUMMARY */
+        
         .section-heading {
             font-size: 16px;
             font-weight: 800;
@@ -270,7 +270,7 @@
             font-weight: 600;
         }
 
-        /* EVENT */
+        
         .event-container {
             background: white;
             border: 1px solid var(--line);
@@ -335,7 +335,7 @@
             font-size: 12px;
         }
 
-        /* RESPONSIVE */
+        
         @media (max-width: 850px) {
             .main {
                 padding: 28px 22px;
@@ -410,7 +410,7 @@
 <body>
 <div class="layout">
 
-    <!-- SIDEBAR -->
+    
     <aside class="sidebar">
 
         <div class="logo">
@@ -458,7 +458,7 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    
     <main class="main">
 
         <div class="topbar">
@@ -479,7 +479,7 @@
             </div>
         </div>
 
-        <!-- WELCOME -->
+        
         <section class="welcome">
             <div>
                 <div class="welcome-label">EVENT MANAGEMENT</div>
@@ -496,7 +496,7 @@
             </div>
         </section>
 
-        <!-- RINGKASAN -->
+        
         <h2 class="section-heading">Aktivitas Saya</h2>
 
         <div class="stats">
@@ -521,7 +521,7 @@
 
         </div>
 
-        <!-- EVENT TERBARU -->
+        
         <div class="event-container">
 
             <div class="event-header">

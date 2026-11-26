@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class TicketCategoryController extends Controller
 {
-    // Menampilkan daftar kategori tiket
+    
     public function index()
     {
         $categories = TicketCategory::latest()->get();
@@ -22,12 +22,12 @@ class TicketCategoryController extends Controller
         return view('admin.ticket_categories.index', compact('categories'));
     }
 
-    // Menampilkan form tambah kategori tiket
+    
     public function create()
     {
         $events = DB::table('events')->get();
 
-        // Data contoh sementara jika belum ada event
+        
         if ($events->isEmpty()) {
             $events = collect([
                 (object) [
@@ -40,7 +40,7 @@ class TicketCategoryController extends Controller
         return view('admin.ticket_categories.create', compact('events'));
     }
 
-    // Menyimpan kategori tiket baru
+    
     public function store(Request $request)
     {
         $request->validate([
@@ -64,7 +64,7 @@ class TicketCategoryController extends Controller
             ->with('success', 'Kategori tiket berhasil ditambahkan.');
     }
 
-    // Menampilkan detail kategori tiket
+    
     public function show(TicketCategory $ticket_category)
     {
         $ticket_category->event = DB::table('events')
@@ -76,7 +76,7 @@ class TicketCategoryController extends Controller
         ]);
     }
 
-    // Menampilkan form edit kategori tiket
+    
     public function edit(TicketCategory $ticket_category)
     {
         $events = DB::table('events')->get();
@@ -96,7 +96,7 @@ class TicketCategoryController extends Controller
         ]);
     }
 
-    // Memperbarui kategori tiket
+    
     public function update(Request $request, TicketCategory $ticket_category)
     {
         $request->validate([
@@ -120,7 +120,7 @@ class TicketCategoryController extends Controller
             ->with('success', 'Kategori tiket berhasil diperbarui.');
     }
 
-    // Menghapus kategori tiket
+    
     public function destroy(TicketCategory $ticket_category)
     {
         $ticket_category->delete();

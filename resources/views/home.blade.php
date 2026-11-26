@@ -19,7 +19,7 @@
             color: #263b35;
         }
 
-        /* SIDEBAR */
+        
         .sidebar {
             width: 245px;
             height: 100vh;
@@ -84,7 +84,7 @@
             right: 20px;
         }
 
-        /* MAIN CONTENT */
+        
         .main {
             margin-left: 245px;
             padding: 25px 32px;
@@ -116,7 +116,7 @@
             font-weight: bold;
         }
 
-        /* HERO BANNER */
+    
         .hero {
             background: linear-gradient(115deg, #e3f3ed, #f1f8f5);
             border: 1px solid #e3eee8;
@@ -178,7 +178,7 @@
             transform: translateY(-2px);
         }
 
-        /* HERO EVENT PREVIEW */
+        
         .hero-preview {
             background: white;
             border: 1px solid #e6eee9;
@@ -295,7 +295,7 @@
             vertical-align: middle;
         }
 
-        /* MENU CARDS */
+        
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -344,7 +344,7 @@
             line-height: 1.6;
         }
 
-        /* INFORMASI EVENT */
+        
         .event-box {
             background: white;
             border: 1px solid #edf0ee;
@@ -362,7 +362,7 @@
             line-height: 1.7;
         }
 
-        /* FOOTER */
+        
         footer {
             border-top: 1px solid #e5ebe7;
             margin-top: 35px;
@@ -373,7 +373,7 @@
             font-size: 12px;
         }
 
-        /* RESPONSIVE */
+        
         @media (max-width: 1100px) {
             .menu-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -428,7 +428,7 @@
 
 <body>
 
-    <!-- SIDEBAR -->
+    
     <aside class="sidebar">
 
         <div class="logo">
@@ -476,10 +476,10 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    
     <main class="main">
 
-        <!-- TOPBAR -->
+        
         <div class="topbar">
             <div class="profile">
                 <div class="avatar">A</div>
@@ -487,7 +487,7 @@
             </div>
         </div>
 
-        <!-- HERO BANNER -->
+        
         <section class="hero">
 
             <div class="hero-content">
@@ -512,7 +512,7 @@
 
             </div>
 
-            <!-- PREVIEW AGENDA -->
+            
             <div class="hero-preview">
 
                 <div class="preview-header">
@@ -577,7 +577,7 @@
 
         </section>
 
-        <!-- MENU UTAMA -->
+        
         <section id="main-menu">
 
             <h2 class="section-title">Menu Utama</h2>
@@ -612,7 +612,7 @@
 
         </section>
 
-        <!-- INFORMASI EVENT -->
+        
         <section>
 
             <h2 class="section-title">Informasi Event</h2>
@@ -632,7 +632,7 @@
 
         </section>
 
-        <!-- FOOTER -->
+        
         <footer>
             <span>© 2026 Event Workshop. All rights reserved.</span>
             <span>Together for a Better Event</span>

@@ -35,7 +35,6 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR - SAMA DENGAN DASHBOARD */
         .sidebar {
             width: 245px;
             background: white;
@@ -131,7 +130,6 @@
             color: white;
         }
 
-        /* MAIN */
         .main {
             margin-left: 245px;
             width: calc(100% - 245px);
@@ -187,7 +185,6 @@
             color: var(--gray);
         }
 
-        /* DETAIL KATEGORI TIKET */
         .section-heading {
             font-size: 16px;
             font-weight: 800;
@@ -307,7 +304,7 @@
             color: white;
         }
 
-        /* RESPONSIVE - SAMA DENGAN DASHBOARD */
+
         @media (max-width: 1000px) {
             .main {
                 padding: 28px 25px;
@@ -369,7 +366,7 @@
 <body>
 <div class="layout">
 
-    <!-- SIDEBAR -->
+    
     <aside class="sidebar">
 
         <div class="logo">
@@ -406,7 +403,7 @@
             </a>
         </nav>
 
-        <!-- PROFILE DAN LOGOUT -->
+        
         <div class="sidebar-bottom">
 
             <nav class="menu">
@@ -428,7 +425,7 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    
     <main class="main">
 
         <div class="topbar">

@@ -36,7 +36,6 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR */
         .sidebar {
             width: 245px;
             background: white;
@@ -134,7 +133,6 @@
             color: white;
         }
 
-        /* MAIN */
         .main {
             margin-left: 245px;
             width: calc(100% - 245px);
@@ -190,7 +188,6 @@
             color: var(--gray);
         }
 
-        /* FORM */
         .section-heading {
             font-size: 16px;
             font-weight: 800;
@@ -297,7 +294,6 @@
             color: white;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 1000px) {
             .main {
                 padding: 28px 25px;
@@ -347,7 +343,6 @@
 <body>
 <div class="layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="logo">
@@ -404,7 +399,7 @@
         </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
+    
     <main class="main">
 
         <div class="topbar">
