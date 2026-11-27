@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TicketCategoryController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\PesertaController;
+use App\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman awal
@@ -33,6 +34,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/admin/dashboard', function () {
         return view('admin.dashboard');
     })->middleware('role:admin')->name('admin.dashboard');
+
+    // Modul Master Event
+    Route::resource('admin/events', EventController::class)
+        ->middleware('role:admin')
+        ->names('admin.events');
 
     // Dashboard Pengguna
     Route::get('/pengguna/dashboard', function () {
