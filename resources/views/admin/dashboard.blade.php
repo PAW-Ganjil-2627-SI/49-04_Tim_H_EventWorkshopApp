@@ -420,8 +420,7 @@
                 <span>Data Peserta</span>
             </a>
 
-            <!-- DATA SPEAKER -->
-            <a href="#">
+            <a href="{{ route('speakers.index') }}">
                 <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>

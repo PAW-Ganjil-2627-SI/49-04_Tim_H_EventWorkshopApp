@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,10 +38,14 @@ Route::middleware(['auth'])->group(function () {
         return view('pengguna.dashboard');
     })->middleware('role:pengguna')->name('pengguna.dashboard');
 
+    // Modul Pengelolaan Speaker
+    Route::resource('speakers', SpeakerController::class)
+        ->middleware('role:admin');
+
     // CRUD Data Peserta (khusus Admin)
     Route::resource('peserta', PesertaController::class)
-    ->parameters(['peserta' => 'peserta'])
-    ->middleware('role:admin');
+        ->parameters(['peserta' => 'peserta'])
+        ->middleware('role:admin');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])
