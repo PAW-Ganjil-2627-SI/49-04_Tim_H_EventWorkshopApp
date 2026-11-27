@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -36,7 +35,7 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR */
+        
         .sidebar {
             width: 245px;
             background: white;
@@ -132,7 +131,7 @@
             color: white;
         }
 
-        /* MAIN */
+        
         .main {
             margin-left: 245px;
             width: calc(100% - 245px);
@@ -188,7 +187,7 @@
             color: var(--gray);
         }
 
-        /* STATISTICS */
+        
         .section-heading {
             font-size: 16px;
             font-weight: 800;
@@ -235,7 +234,7 @@
             color: #245b37;
         }
 
-        /* TABLE */
+        
         .table-container {
             background: white;
             border: 1px solid var(--line);
@@ -318,7 +317,7 @@
             padding: 35px;
         }
 
-        /* RESPONSIVE */
+        
         @media (max-width: 1000px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
@@ -389,7 +388,7 @@
 <body>
 <div class="layout">
 
-    <!-- SIDEBAR -->
+    
     <aside class="sidebar">
 
         <div class="logo">
@@ -400,7 +399,10 @@
         <div class="menu-title">MENU UTAMA</div>
 
         <nav class="menu">
-            <a href="{{ route('admin.dashboard') }}" class="active">
+
+            <!-- DASHBOARD -->
+            <a href="{{ route('admin.dashboard') }}"
+               class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
@@ -410,23 +412,26 @@
                 <span>Kelola Event</span>
             </a>
 
-            <a href="#">
+            <!-- DATA PESERTA -->
+            <a href="{{ route('peserta.index') }}"
+               class="{{ request()->routeIs('peserta.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Data Peserta</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('speakers.index') }}">
                 <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.ticket-categories.index') }}">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
+
         </nav>
 
-        <!-- PROFILE DAN LOGOUT -->
+        
         <div class="sidebar-bottom">
 
             <nav class="menu">
@@ -448,9 +453,10 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    
     <main class="main">
 
+        <!-- TOPBAR -->
         <div class="topbar">
             <div>
                 <h1>Dashboard</h1>
@@ -469,46 +475,54 @@
             </div>
         </div>
 
-        <!-- STATISTIK -->
+        
         <h2 class="section-heading">Ringkasan Data</h2>
 
         <div class="stats">
 
+            <!-- TOTAL EVENT -->
             <div class="stat-card highlight">
                 <div class="stat-icon">
                     <i class="bi bi-calendar-event"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalEvent ?? 0 }}</div>
                 <div class="stat-label">Total Event</div>
             </div>
 
+            <!-- TOTAL PESERTA -->
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="bi bi-people"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalPeserta ?? 0 }}</div>
                 <div class="stat-label">Total Peserta</div>
             </div>
 
+            <!-- TOTAL SPEAKER -->
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="bi bi-mic"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalSpeaker ?? 0 }}</div>
                 <div class="stat-label">Total Speaker</div>
             </div>
 
+            <!-- KATEGORI TIKET -->
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="bi bi-ticket-perforated"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalKategori ?? 0 }}</div>
                 <div class="stat-label">Kategori Tiket</div>
             </div>
 
         </div>
 
-        <!-- EVENT TERBARU -->
+        
         <div class="table-container">
 
             <div class="table-header">
@@ -559,5 +573,3 @@
 </div>
 </body>
 </html>
-
-
