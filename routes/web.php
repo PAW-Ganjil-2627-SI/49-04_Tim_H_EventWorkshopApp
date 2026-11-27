@@ -1,12 +1,15 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 
+// Halaman awal
 Route::get('/', function () {
     return view('welcome');
 });
 
+// Redirect dashboard sesuai role user
 Route::get('/dashboard', function () {
     $role = auth()->user()->role;
 
@@ -21,19 +24,34 @@ Route::get('/dashboard', function () {
     abort(403, 'Role tidak dikenali.');
 })->middleware('auth')->name('dashboard');
 
+// Route yang membutuhkan login
 Route::middleware(['auth'])->group(function () {
+
+    // Dashboard Admin
     Route::get('/admin/dashboard', function () {
         return view('admin.dashboard');
     })->middleware('role:admin')->name('admin.dashboard');
 
+    // Dashboard Pengguna
     Route::get('/pengguna/dashboard', function () {
         return view('pengguna.dashboard');
     })->middleware('role:pengguna')->name('pengguna.dashboard');
 
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // CRUD Data Peserta (khusus Admin)
+    Route::resource('peserta', PesertaController::class)
+    ->parameters(['peserta' => 'peserta'])
+    ->middleware('role:admin');
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
 });
 
+// Auth routes
 require __DIR__.'/auth.php';
-
