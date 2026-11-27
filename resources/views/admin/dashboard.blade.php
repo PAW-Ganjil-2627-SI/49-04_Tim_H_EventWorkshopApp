@@ -405,7 +405,7 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.events.index') }}" class="menu-link">
                 <i class="bi bi-calendar-event"></i>
                 <span>Kelola Event</span>
             </a>
@@ -513,7 +513,7 @@
 
             <div class="table-header">
                 <h2>Event Terbaru</h2>
-                <a href="#">+ Tambah Event</a>
+                <a href="{{ route('admin.events.create') }}" class="btn-add-event">+ Tambah Event</a>
             </div>
 
             <table>
