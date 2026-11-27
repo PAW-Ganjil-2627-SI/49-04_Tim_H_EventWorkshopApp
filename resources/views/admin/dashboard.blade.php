@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -400,30 +399,39 @@
         <div class="menu-title">MENU UTAMA</div>
 
         <nav class="menu">
-            <a href="{{ route('admin.dashboard') }}" class="active">
+
+            <!-- DASHBOARD -->
+            <a href="{{ route('admin.dashboard') }}"
+               class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
 
+            <!-- KELOLA EVENT -->
             <a href="#">
                 <i class="bi bi-calendar-event"></i>
                 <span>Kelola Event</span>
             </a>
 
-            <a href="#">
+            <!-- DATA PESERTA -->
+            <a href="{{ route('peserta.index') }}"
+               class="{{ request()->routeIs('peserta.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Data Peserta</span>
             </a>
 
+            <!-- DATA SPEAKER -->
             <a href="#">
                 <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>
 
+            <!-- KATEGORI TIKET -->
             <a href="#">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
+
         </nav>
 
         <!-- PROFILE DAN LOGOUT -->
@@ -451,6 +459,7 @@
     <!-- MAIN CONTENT -->
     <main class="main">
 
+        <!-- TOPBAR -->
         <div class="topbar">
             <div>
                 <h1>Dashboard</h1>
@@ -474,34 +483,42 @@
 
         <div class="stats">
 
+            <!-- TOTAL EVENT -->
             <div class="stat-card highlight">
                 <div class="stat-icon">
                     <i class="bi bi-calendar-event"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalEvent ?? 0 }}</div>
                 <div class="stat-label">Total Event</div>
             </div>
 
+            <!-- TOTAL PESERTA -->
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="bi bi-people"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalPeserta ?? 0 }}</div>
                 <div class="stat-label">Total Peserta</div>
             </div>
 
+            <!-- TOTAL SPEAKER -->
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="bi bi-mic"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalSpeaker ?? 0 }}</div>
                 <div class="stat-label">Total Speaker</div>
             </div>
 
+            <!-- KATEGORI TIKET -->
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="bi bi-ticket-perforated"></i>
                 </div>
+
                 <div class="stat-number">{{ $totalKategori ?? 0 }}</div>
                 <div class="stat-label">Kategori Tiket</div>
             </div>
@@ -559,5 +576,3 @@
 </div>
 </body>
 </html>
-
-
