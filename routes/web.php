@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TicketCategoryController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
@@ -42,10 +43,18 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('speakers', SpeakerController::class)
         ->middleware('role:admin');
 
-    // CRUD Data Peserta (khusus Admin)
+    // CRUD Data Peserta
     Route::resource('peserta', PesertaController::class)
         ->parameters(['peserta' => 'peserta'])
         ->middleware('role:admin');
+
+    // Modul C - Kategori Tiket
+    Route::middleware('role:admin')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::resource('ticket-categories', TicketCategoryController::class);
+        });
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -60,3 +69,4 @@ Route::middleware(['auth'])->group(function () {
 
 // Auth routes
 require __DIR__.'/auth.php';
+

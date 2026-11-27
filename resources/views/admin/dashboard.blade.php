@@ -35,7 +35,7 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR */
+        
         .sidebar {
             width: 245px;
             background: white;
@@ -131,7 +131,7 @@
             color: white;
         }
 
-        /* MAIN */
+        
         .main {
             margin-left: 245px;
             width: calc(100% - 245px);
@@ -187,7 +187,7 @@
             color: var(--gray);
         }
 
-        /* STATISTICS */
+        
         .section-heading {
             font-size: 16px;
             font-weight: 800;
@@ -234,7 +234,7 @@
             color: #245b37;
         }
 
-        /* TABLE */
+        
         .table-container {
             background: white;
             border: 1px solid var(--line);
@@ -317,7 +317,7 @@
             padding: 35px;
         }
 
-        /* RESPONSIVE */
+        
         @media (max-width: 1000px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
@@ -388,7 +388,7 @@
 <body>
 <div class="layout">
 
-    <!-- SIDEBAR -->
+    
     <aside class="sidebar">
 
         <div class="logo">
@@ -425,15 +425,14 @@
                 <span>Data Speaker</span>
             </a>
 
-            <!-- KATEGORI TIKET -->
-            <a href="#">
+            <a href="{{ route('admin.ticket-categories.index') }}">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
 
         </nav>
 
-        <!-- PROFILE DAN LOGOUT -->
+        
         <div class="sidebar-bottom">
 
             <nav class="menu">
@@ -455,7 +454,7 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+    
     <main class="main">
 
         <!-- TOPBAR -->
@@ -477,7 +476,7 @@
             </div>
         </div>
 
-        <!-- STATISTIK -->
+        
         <h2 class="section-heading">Ringkasan Data</h2>
 
         <div class="stats">
@@ -524,7 +523,7 @@
 
         </div>
 
-        <!-- EVENT TERBARU -->
+        
         <div class="table-container">
 
             <div class="table-header">
