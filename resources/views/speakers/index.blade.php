@@ -3,11 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Speaker</title>
+    <title>Data Speaker | Admin</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --green: #3ccf6e;
+            --green-dark: #1b9c4b;
+            --black: #111312;
+            --gray: #8d918e;
+            --light: #f5f6f5;
+            --line: #ececec;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,184 +26,227 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background: #f5f6f5;
-            color: #111312;
+            background: var(--light);
+            color: var(--black);
         }
 
-        /* NAVBAR */
-        .navbar {
-            height: 75px;
-            background: #ffffff;
-            padding: 0 38px;
+        .layout {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #ececec;
+            min-height: 100vh;
         }
 
-        /* LOGO EVENT MANAGEMENT */
-        .brand {
+        .sidebar {
+            width: 245px;
+            background: white;
+            padding: 28px 20px;
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .logo {
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 19px;
+            margin-bottom: 45px;
+            font-size: 17px;
             font-weight: 800;
-            color: #111312;
-            line-height: 1.1;
         }
 
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            background: #111312;
-            border-radius: 11px;
+        .logo-box {
+            background: var(--black);
+            color: var(--green);
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #3ccf6e;
-            font-size: 25px;
-            font-weight: 800;
-            flex-shrink: 0;
+            font-size: 23px;
         }
 
-        /* TOMBOL KEMBALI */
-        .btn-back {
-            background: white;
-            border: 1px solid #e5e8e5;
-            color: #555d57;
+        .menu-title {
+            color: var(--gray);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin: 0 0 15px 10px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
             text-decoration: none;
-            padding: 9px 15px;
-            border-radius: 7px;
-            font-size: 11px;
+            color: #666;
+            padding: 13px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 13px;
             font-weight: 600;
             transition: 0.2s;
         }
 
-        .btn-back:hover {
-            border-color: #3ccf6e;
-            color: #1b9c4b;
-            background: #f7fff9;
+        .menu a:hover,
+        .menu a.active {
+            background: var(--green);
+            color: var(--black);
         }
 
-        /* KONTEN UTAMA */
+        .menu a i {
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            width: 100%;
+            border: none;
+            background: white;
+            color: #666;
+            padding: 13px 12px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: #ef4444;
+            color: white;
+        }
+
         .main {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 38px;
-            min-height: calc(100vh - 130px);
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 35px 42px;
         }
 
-        /* JUDUL HALAMAN */
-        .page-heading {
+        .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            margin-bottom: 27px;
+            margin-bottom: 35px;
         }
 
-        .heading-text h1 {
-            font-size: 27px;
+        .topbar h1 {
+            font-size: 25px;
             font-weight: 800;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
         }
 
-        .heading-text p {
-            color: #8d918e;
+        .topbar p {
+            color: var(--gray);
             font-size: 12px;
-            line-height: 1.6;
+            margin-top: 7px;
         }
 
-        /* TOMBOL TAMBAH */
-        .btn-add {
-            display: inline-flex;
+        .profile {
+            display: flex;
             align-items: center;
-            gap: 8px;
-            background: #3ccf6e;
-            color: #111312;
-            padding: 12px 17px;
-            border-radius: 8px;
-            text-decoration: none;
+            gap: 12px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+        }
+
+        .profile-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .profile-info strong {
+            display: block;
             font-size: 12px;
+        }
+
+        .profile-info span {
+            font-size: 10px;
+            color: var(--gray);
+        }
+
+        /* CONTENT */
+        .section-heading {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .table-header p {
+            color: var(--gray);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .btn-add {
+            background: var(--green);
+            color: var(--black);
+            text-decoration: none;
+            padding: 11px 15px;
+            border-radius: 7px;
+            font-size: 11px;
             font-weight: 700;
-            box-shadow: 0 3px 8px rgba(60, 207, 110, 0.15);
             transition: 0.2s;
-            white-space: nowrap;
         }
 
         .btn-add:hover {
-            background: #1b9c4b;
+            background: var(--green-dark);
             color: white;
-            transform: translateY(-1px);
         }
 
-        /* RINGKASAN SPEAKER */
-        .summary-card {
-            background: white;
-            border: 1px solid #ececec;
-            border-radius: 12px;
-            padding: 20px 23px;
-            margin-bottom: 23px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
-        }
-
-        .summary-info p {
-            color: #8d918e;
-            font-size: 11px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .summary-info h2 {
-            font-size: 27px;
-            font-weight: 800;
-        }
-
-        .summary-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 11px;
-            background: #e8f8ee;
+        .alert {
+            margin: 0 22px 15px;
+            padding: 13px 15px;
+            border-radius: 8px;
+            background: #e0f8e8;
             color: #1b9c4b;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 21px;
-        }
-
-        /* TABEL SPEAKER */
-        .table-card {
-            background: white;
-            border: 1px solid #ececec;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
-        }
-
-        .table-heading {
-            padding: 23px 25px;
-            border-bottom: 1px solid #ececec;
-        }
-
-        .table-heading h3 {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .table-heading p {
-            font-size: 11px;
-            color: #8d918e;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .table-wrapper {
-            width: 100%;
             overflow-x: auto;
-            padding: 0 20px;
         }
 
         table {
@@ -202,290 +255,297 @@
             min-width: 750px;
         }
 
-        thead th {
-            padding: 16px 13px;
+        th {
+            background: #f8f9f8;
+            color: var(--gray);
             text-align: left;
+            padding: 15px 22px;
             font-size: 10px;
-            color: #8d918e;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            background: #fafbfa;
-        }
-
-        tbody td {
-            padding: 17px 13px;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 11px;
-            color: #555d57;
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        tbody tr:hover {
-            background: #fbfdfb;
-        }
-
-        .number {
-            color: #8d918e;
-            width: 45px;
-        }
-
-        .speaker-name {
-            color: #111312;
             font-weight: 700;
         }
 
-        .email {
-            color: #626962;
+        td {
+            padding: 17px 22px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
         }
 
-        .skill {
-            display: inline-block;
-            background: #e8f8ee;
-            color: #1b9c4b;
-            padding: 6px 9px;
-            border-radius: 5px;
-            font-size: 10px;
-            font-weight: 600;
+        td strong {
+            font-weight: 700;
         }
 
-        /* TOMBOL AKSI */
         .actions {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
-        .btn-action {
+        .action {
             display: inline-block;
-            padding: 8px 11px;
-            border-radius: 6px;
             text-decoration: none;
-            font-size: 10px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
             border: none;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
         }
 
         .detail {
-            background: #e8f8ee;
+            background: #e0f8e8;
             color: #1b9c4b;
         }
 
         .detail:hover {
-            background: #d7f2e0;
+            background: var(--green);
+            color: var(--black);
         }
 
         .edit {
-            background: #3ccf6e;
-            color: #111312;
+            background: #fff3d8;
+            color: #a87514;
         }
 
         .edit:hover {
-            background: #1b9c4b;
-            color: white;
+            background: #f5d68f;
         }
 
         .delete {
-            background: #fff0f0;
-            color: #dc3545;
+            background: #fee2e2;
+            color: #dc2626;
         }
 
         .delete:hover {
-            background: #dc3545;
+            background: #ef4444;
             color: white;
         }
 
         .empty {
             text-align: center;
+            color: var(--gray);
             padding: 35px;
-            color: #8d918e;
-            font-size: 12px;
         }
 
-        /* NOTIFIKASI */
-        .alert-success {
-            background: #e8f8ee;
-            border: 1px solid #ccebd6;
-            color: #1b9c4b;
-            padding: 13px 17px;
-            border-radius: 8px;
-            font-size: 11px;
-            margin-bottom: 20px;
+        .empty strong {
+            display: block;
+            color: var(--black);
+            margin-bottom: 7px;
         }
 
-        /* FOOTER */
-        footer {
-            text-align: center;
-            color: #8d918e;
-            font-size: 11px;
-            padding: 22px;
+        @media (max-width: 1000px) {
+            .main {
+                padding: 28px 25px;
+            }
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 700px) {
-            .navbar {
-                padding: 0 17px;
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 10px;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .logo span,
+            .menu-title,
+            .menu a span,
+            .logout span {
+                display: none;
+            }
+
+            .menu a,
+            .logout {
+                justify-content: center;
+                padding: 14px 5px;
             }
 
             .main {
-                padding: 25px 16px;
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 22px 15px;
             }
 
-            .page-heading {
+            .topbar h1 {
+                font-size: 20px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .table-header {
+                gap: 15px;
                 align-items: flex-start;
                 flex-direction: column;
-            }
-
-            .heading-text h1 {
-                font-size: 23px;
-            }
-
-            .summary-card {
-                padding: 17px;
             }
         }
     </style>
 </head>
 
 <body>
+<div class="layout">
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
+    <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">e.</div>
-
-            <span>
-                Event<br>
-                Management
-            </span>
+        <div class="logo">
+            <div class="logo-box">e.</div>
+            <span>Event Management</span>
         </div>
 
-        <a href="{{ route('admin.dashboard') }}" class="btn-back">
-            Kembali ke Halaman Utama
-        </a>
+        <div class="menu-title">MENU UTAMA</div>
 
-    </nav>
+        <nav class="menu">
 
-    <!-- KONTEN UTAMA -->
-    <main class="main">
-
-        <!-- JUDUL DAN TOMBOL TAMBAH -->
-        <div class="page-heading">
-
-            <div class="heading-text">
-                <h1>Data Speaker</h1>
-                <p>Kelola informasi narasumber untuk event dan workshop.</p>
-            </div>
-
-            <a href="{{ route('speakers.create') }}" class="btn-add">
-                + Tambah Speaker
+            <a href="{{ route('admin.dashboard') }}">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
             </a>
 
+            <a href="#">
+                <i class="bi bi-calendar-event"></i>
+                <span>Kelola Event</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-people"></i>
+                <span>Data Peserta</span>
+            </a>
+
+            <a href="{{ route('speakers.index') }}" class="active">
+                <i class="bi bi-mic"></i>
+                <span>Data Speaker</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-ticket-perforated"></i>
+                <span>Kategori Tiket</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <nav class="menu">
+                <a href="{{ route('profile.edit') }}">
+                    <i class="bi bi-person"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="logout">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+            </form>
+
         </div>
 
-        <!-- NOTIFIKASI -->
-        @if(session('success'))
-            <div class="alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+    </aside>
 
-        <!-- RINGKASAN -->
-        <div class="summary-card">
+    <main class="main">
 
-            <div class="summary-info">
-                <p>TOTAL SPEAKER TERDAFTAR</p>
-                <h2>{{ $speakers->count() }}</h2>
+        <div class="topbar">
+            <div>
+                <h1>Data Speaker</h1>
+                <p>Kelola data speaker yang terdaftar pada sistem.</p>
             </div>
 
-            <div class="summary-icon">
-                ♙
-            </div>
+            <div class="profile">
+                <div class="profile-avatar">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                </div>
 
+                <div class="profile-info">
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
         </div>
 
-        <!-- TABEL SPEAKER -->
-        <div class="table-card">
+        <h2 class="section-heading">Manajemen Speaker</h2>
 
-            <div class="table-heading">
-                <h3>Daftar Narasumber</h3>
-                <p>Informasi speaker yang telah terdaftar dalam sistem.</p>
+        <div class="table-container">
+
+            <div class="table-header">
+                <div>
+                    <h2>Daftar Speaker</h2>
+                    <p>Kelola informasi speaker yang terdaftar.</p>
+                </div>
+
+                <a href="{{ route('speakers.create') }}" class="btn-add">
+                    + Tambah Speaker
+                </a>
             </div>
+
+            @if(session('success'))
+                <div class="alert">
+                    <i class="bi bi-check-circle"></i>
+                    {{ session('success') }}
+                </div>
+            @endif
 
             <div class="table-wrapper">
 
                 <table>
-
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th>Nama Speaker</th>
-                            <th>Email</th>
-                            <th>Keahlian</th>
-                            <th>Institusi</th>
-                            <th>Aksi</th>
+                            <th>NO</th>
+                            <th>NAMA</th>
+                            <th>EMAIL</th>
+                            <th>TELEPON</th>
+                            <th>KEAHLIAN</th>
+                            <th>INSTITUSI</th>
+                            <th>AKSI</th>
                         </tr>
                     </thead>
 
                     <tbody>
 
                         @forelse($speakers as $speaker)
-
                             <tr>
 
-                                <td class="number">
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td class="speaker-name">
-                                    {{ $speaker->nama }}
-                                </td>
-
-                                <td class="email">
-                                    {{ $speaker->email }}
-                                </td>
+                                <td>{{ $loop->iteration }}</td>
 
                                 <td>
-                                    <span class="skill">
-                                        {{ $speaker->keahlian }}
-                                    </span>
+                                    <strong>{{ $speaker->nama }}</strong>
                                 </td>
 
-                                <td>
-                                    {{ $speaker->institusi ?? '-' }}
-                                </td>
+                                <td>{{ $speaker->email }}</td>
+
+                                <td>{{ $speaker->telepon ?? '-' }}</td>
+
+                                <td>{{ $speaker->keahlian }}</td>
+
+                                <td>{{ $speaker->institusi ?? '-' }}</td>
 
                                 <td>
                                     <div class="actions">
 
                                         <a href="{{ route('speakers.show', $speaker->id) }}"
-                                           class="btn-action detail">
+                                           class="action detail">
                                             Detail
                                         </a>
 
                                         <a href="{{ route('speakers.edit', $speaker->id) }}"
-                                           class="btn-action edit">
+                                           class="action edit">
                                             Edit
                                         </a>
 
                                         <form action="{{ route('speakers.destroy', $speaker->id) }}"
                                               method="POST"
                                               onsubmit="return confirm('Yakin ingin menghapus speaker ini?')">
-
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="submit" class="btn-action delete">
+                                            <button type="submit" class="action delete">
                                                 Hapus
                                             </button>
-
                                         </form>
 
                                     </div>
@@ -496,15 +556,15 @@
                         @empty
 
                             <tr>
-                                <td colspan="6" class="empty">
-                                    Belum ada data speaker. Silakan tambahkan narasumber baru.
+                                <td colspan="7" class="empty">
+                                    <strong>Belum ada data speaker.</strong>
+                                    Silakan tambahkan speaker terlebih dahulu.
                                 </td>
                             </tr>
 
                         @endforelse
 
                     </tbody>
-
                 </table>
 
             </div>
@@ -513,10 +573,6 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer>
-        Sistem Pengelolaan Event dan Workshop
-    </footer>
-
+</div>
 </body>
 </html>
