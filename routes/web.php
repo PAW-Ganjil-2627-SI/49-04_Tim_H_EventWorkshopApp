@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TicketCategoryController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\PesertaController;
+use App\Http\Controllers\EventController;
+use App\Models\Speaker;
 use Illuminate\Support\Facades\Route;
 
 // Halaman awal
@@ -30,8 +33,15 @@ Route::middleware(['auth'])->group(function () {
 
     // Dashboard Admin
     Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
+        $totalSpeakers = Speaker::count();
+
+        return view('admin.dashboard', compact('totalSpeakers'));
     })->middleware('role:admin')->name('admin.dashboard');
+
+    // Modul Master Event
+    Route::resource('admin/events', EventController::class)
+        ->middleware('role:admin')
+        ->names('admin.events');
 
     // Dashboard Pengguna
     Route::get('/pengguna/dashboard', function () {
@@ -42,10 +52,18 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('speakers', SpeakerController::class)
         ->middleware('role:admin');
 
-    // CRUD Data Peserta (khusus Admin)
+    // CRUD Data Peserta
     Route::resource('peserta', PesertaController::class)
         ->parameters(['peserta' => 'peserta'])
         ->middleware('role:admin');
+
+    // Modul C - Kategori Tiket
+    Route::middleware('role:admin')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::resource('ticket-categories', TicketCategoryController::class);
+        });
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])
