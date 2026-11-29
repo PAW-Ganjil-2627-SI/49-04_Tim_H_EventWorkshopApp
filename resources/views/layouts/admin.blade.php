@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -33,6 +32,7 @@
             background: white;
             padding: 25px 18px;
             border-right: 1px solid #eee;
+            z-index: 1000;
         }
 
         .logo {
@@ -406,47 +406,62 @@
         <div class="menu-title">MENU</div>
 
         <nav class="menu">
-            <a href="{{ route('admin.dashboard') }}">
+
+            <!-- DASHBOARD -->
+            <a href="{{ route('admin.dashboard') }}"
+               class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
 
-            <a href="#">
+            <!-- KELOLA EVENT -->
+            <a href="{{ route('admin.events.index') }}"
+               class="{{ request()->routeIs('admin.events.*') ? 'active' : '' }}">
                 <i class="bi bi-calendar2"></i>
                 <span>Kelola Event</span>
             </a>
 
+            <!-- DATA PESERTA -->
             <a href="{{ route('peserta.index') }}"
                class="{{ request()->routeIs('peserta.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Data Peserta</span>
             </a>
 
-            <a href="#">
+            <!-- DATA SPEAKER -->
+            <a href="{{ route('speakers.index') }}"
+               class="{{ request()->routeIs('speakers.*') ? 'active' : '' }}">
                 <i class="bi bi-person-badge"></i>
                 <span>Data Speaker</span>
             </a>
 
-            <a href="#">
+            <!-- KATEGORI TIKET -->
+            <a href="{{ route('admin.ticket-categories.index') }}"
+               class="{{ request()->routeIs('admin.ticket-categories.*') ? 'active' : '' }}">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
+
         </nav>
 
         <div class="menu-title">LAINNYA</div>
 
         <nav class="menu">
-            <a href="{{ route('profile.edit') }}">
+
+            <!-- PROFILE -->
+            <a href="{{ route('profile.edit') }}"
+               class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
                 <i class="bi bi-person"></i>
                 <span>Profile</span>
             </a>
 
+            <!-- LOGOUT -->
             <a href="{{ route('logout') }}"
-               onclick="event.preventDefault();
-               document.getElementById('logout-form').submit();">
+               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                 <i class="bi bi-box-arrow-left"></i>
                 <span>Logout</span>
             </a>
+
         </nav>
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
@@ -459,9 +474,11 @@
     <main class="main">
 
         <header class="topbar">
+
             <h2>@yield('top-title', 'Data Peserta')</h2>
 
             <div class="admin-info">
+
                 <div class="avatar">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
@@ -472,7 +489,9 @@
                         Administrator
                     </p>
                 </div>
+
             </div>
+
         </header>
 
         <section class="content">
@@ -483,3 +502,4 @@
 
 </body>
 </html>
+

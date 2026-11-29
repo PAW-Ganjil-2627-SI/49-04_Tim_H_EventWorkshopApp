@@ -359,39 +359,46 @@
             MENU UTAMA
         </div>
 
+        
         <nav class="sidebar-menu">
 
+            {{-- DASHBOARD --}}
             <a href="{{ route('admin.dashboard') }}"
-               class="menu-link {{ ($activePage ?? '') == 'dashboard' ? 'active' : '' }}">
+                class="menu-link {{ ($activePage ?? '') == 'dashboard' ? 'active' : '' }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
 
+            {{-- KELOLA EVENT --}}
             <a href="{{ route('admin.events.index') }}"
-               class="menu-link {{ ($activePage ?? '') == 'events' ? 'active' : '' }}">
+                class="menu-link {{ ($activePage ?? '') == 'events' ? 'active' : '' }}">
                 <i class="bi bi-calendar-event"></i>
                 <span>Kelola Event</span>
             </a>
 
-            <a href="#"
-               class="menu-link {{ ($activePage ?? '') == 'peserta' ? 'active' : '' }}">
+            {{-- DATA PESERTA --}}
+            <a href="{{ route('peserta.index') }}"
+                class="menu-link {{ ($activePage ?? '') == 'peserta' ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Data Peserta</span>
             </a>
 
-            <a href="#"
-               class="menu-link {{ ($activePage ?? '') == 'speaker' ? 'active' : '' }}">
+            {{-- DATA SPEAKER --}}
+            <a href="{{ route('speakers.index') }}"
+                class="menu-link {{ ($activePage ?? '') == 'speaker' ? 'active' : '' }}">
                 <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>
 
-            <a href="#"
-               class="menu-link {{ ($activePage ?? '') == 'tiket' ? 'active' : '' }}">
+            {{-- KATEGORI TIKET --}}
+            <a href="{{ route('admin.ticket-categories.index') }}"
+                class="menu-link {{ ($activePage ?? '') == 'tiket' ? 'active' : '' }}">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
 
         </nav>
+
 
         <div class="sidebar-bottom">
 
