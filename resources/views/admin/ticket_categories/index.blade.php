@@ -404,22 +404,23 @@
         <div class="menu-title">MENU UTAMA</div>
 
         <nav class="menu">
+
             <a href="{{ route('admin.dashboard') }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.events.index') }}">
                 <i class="bi bi-calendar-event"></i>
                 <span>Kelola Event</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('peserta.index') }}">
                 <i class="bi bi-people"></i>
                 <span>Data Peserta</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('speakers.index') }}">
                 <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>
@@ -428,6 +429,7 @@
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
+
         </nav>
 
         <div class="sidebar-bottom">

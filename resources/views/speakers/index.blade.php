@@ -405,12 +405,12 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.events.index') }}">
                 <i class="bi bi-calendar-event"></i>
                 <span>Kelola Event</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('peserta.index') }}">
                 <i class="bi bi-people"></i>
                 <span>Data Peserta</span>
             </a>
@@ -420,7 +420,7 @@
                 <span>Data Speaker</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.ticket-categories.index') }}">
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Kategori Tiket</span>
             </a>
