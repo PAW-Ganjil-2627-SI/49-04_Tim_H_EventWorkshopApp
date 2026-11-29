@@ -5,6 +5,7 @@ use App\Http\Controllers\TicketCategoryController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\EventController;
+use App\Models\Speaker;
 use Illuminate\Support\Facades\Route;
 
 // Halaman awal
@@ -32,7 +33,9 @@ Route::middleware(['auth'])->group(function () {
 
     // Dashboard Admin
     Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
+        $totalSpeakers = Speaker::count();
+
+        return view('admin.dashboard', compact('totalSpeakers'));
     })->middleware('role:admin')->name('admin.dashboard');
 
     // Modul Master Event

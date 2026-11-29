@@ -419,7 +419,9 @@
                 <span>Data Peserta</span>
             </a>
 
-            <a href="{{ route('speakers.index') }}">
+            <!-- DATA SPEAKER -->
+            <a href="{{ route('speakers.index') }}"
+               class="{{ request()->routeIs('speakers.*') ? 'active' : '' }}">
                 <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>
@@ -506,7 +508,7 @@
                     <i class="bi bi-mic"></i>
                 </div>
 
-                <div class="stat-number">{{ $totalSpeaker ?? 0 }}</div>
+                <div class="stat-number">{{ $totalSpeakers ?? 0 }}</div>
                 <div class="stat-label">Total Speaker</div>
             </div>
 
