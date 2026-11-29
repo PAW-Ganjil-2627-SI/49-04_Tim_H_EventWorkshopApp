@@ -31,7 +31,7 @@
             background: white;
         }
 
-        /* NAVBAR */
+        
         .navbar {
             height: 85px;
             padding: 0 8%;
@@ -93,7 +93,7 @@
             color: white;
         }
 
-        /* HERO */
+        
         .hero {
             padding: 90px 8%;
             display: grid;
@@ -200,7 +200,7 @@
             color: var(--green-dark);
         }
 
-        /* FEATURES */
+        
         .features {
             background: var(--light);
             padding: 65px 8%;
@@ -252,7 +252,7 @@
             line-height: 1.8;
         }
 
-        /* FOOTER */
+        
         footer {
             padding: 25px 8%;
             display: flex;
@@ -322,7 +322,7 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    
     <nav class="navbar">
         <div class="logo">
             <div class="logo-box">e.</div>
@@ -336,7 +336,7 @@
         </div>
     </nav>
 
-    <!-- HERO -->
+    
     <section class="hero">
 
         <div class="hero-content">
@@ -374,7 +374,7 @@
 
     </section>
 
-    <!-- FEATURES -->
+    
     <section class="features" id="fitur">
 
         <h2>Semua Event dalam Satu Platform</h2>
@@ -416,7 +416,7 @@
 
     </section>
 
-    <!-- FOOTER -->
+    
     <footer>
         <span>© {{ date('Y') }} Event Management. All rights reserved.</span>
     </footer>
