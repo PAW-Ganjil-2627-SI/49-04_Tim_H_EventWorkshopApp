@@ -1,18 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Data Peserta') - Event Management</title>
+    <title>@yield('title', 'Event Management')</title>
 
     <!-- Font Montserrat -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --green: #3ccf6e;
+            --green-dark: #1b9c4b;
+            --black: #111312;
+            --gray: #8d918e;
+            --light: #f5f6f5;
+            --line: #ececec;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -21,113 +31,173 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background: #f5f7f8;
-            color: #333;
+            background: var(--light);
+            color: var(--black);
         }
 
+        /* ================= SIDEBAR ================= */
+
         .sidebar {
-            position: fixed;
-            width: 250px;
-            height: 100vh;
+            width: 245px;
             background: white;
-            padding: 25px 18px;
-            border-right: 1px solid #eee;
+            padding: 28px 20px;
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
             z-index: 1000;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 35px;
-            font-size: 19px;
-            font-weight: 700;
-        }
-
-        .logo-icon {
-            background: #3ccf6e;
-            color: white;
-            padding: 10px;
-            border-radius: 10px;
-        }
-
-        .menu-title {
-            font-size: 11px;
-            color: #999;
-            margin: 20px 10px 10px;
-            font-weight: 600;
-        }
-
-        .menu a {
-            display: flex;
-            align-items: center;
             gap: 12px;
-            padding: 12px;
-            text-decoration: none;
-            color: #666;
-            border-radius: 8px;
-            margin-bottom: 5px;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-
-        .menu a:hover {
-            background: #f0fff5;
-            color: #2db65d;
-        }
-
-        .menu a.active {
-            background: #e9f9ef;
-            color: #2db65d;
-            font-weight: 600;
-        }
-
-        .menu i {
+            margin-bottom: 45px;
             font-size: 17px;
+            font-weight: 800;
         }
 
-        .main {
-            margin-left: 250px;
-            min-height: 100vh;
-        }
-
-        .topbar {
-            height: 75px;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 35px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .topbar h2 {
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .admin-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 13px;
-        }
-
-        .avatar {
+        .logo-box {
+            background: var(--black);
+            color: var(--green);
             width: 38px;
             height: 38px;
-            border-radius: 50%;
-            background: #e9f9ef;
-            color: #2db65d;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 23px;
+        }
+
+        .menu-title {
+            color: var(--gray);
+            font-size: 10px;
             font-weight: 700;
+            letter-spacing: 1.3px;
+            margin: 0 0 15px 10px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #666;
+            padding: 13px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        .menu a i {
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            width: 100%;
+            border: none;
+            background: white;
+            color: #666;
+            padding: 13px 12px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            min-height: 100vh;
+            padding: 35px 42px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: var(--gray);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+        }
+
+        .profile-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .profile-info span {
+            font-size: 10px;
+            color: var(--gray);
         }
 
         .content {
-            padding: 30px 35px;
+            width: 100%;
         }
+
+        /* ================= PAGE HEADING ================= */
 
         .page-heading {
             display: flex;
@@ -147,6 +217,8 @@
             font-size: 13px;
         }
 
+        /* ================= BUTTON ================= */
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -160,15 +232,17 @@
             font-family: inherit;
             font-size: 13px;
             font-weight: 600;
+            transition: 0.2s;
         }
 
         .btn-green {
-            background: #3ccf6e;
-            color: white;
+            background: var(--green);
+            color: var(--black);
         }
 
         .btn-green:hover {
-            background: #2db65d;
+            background: var(--green-dark);
+            color: white;
         }
 
         .btn-secondary {
@@ -176,12 +250,16 @@
             color: #555;
         }
 
+        /* ================= CARD ================= */
+
         .card {
             background: white;
             border-radius: 12px;
             padding: 25px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
         }
+
+        /* ================= SEARCH ================= */
 
         .search-form {
             display: flex;
@@ -204,8 +282,10 @@
         }
 
         input:focus, textarea:focus {
-            border-color: #3ccf6e;
+            border-color: var(--green);
         }
+
+        /* ================= TABLE ================= */
 
         .table-wrapper {
             overflow-x: auto;
@@ -234,8 +314,11 @@
             color: #555;
         }
 
+        /* ================= ACTION BUTTON ================= */
+
         .actions {
             display: flex;
+            align-items: center;
             gap: 8px;
         }
 
@@ -249,6 +332,7 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .view-btn {
@@ -266,6 +350,8 @@
             color: #df5555;
         }
 
+        /* ================= ALERT ================= */
+
         .alert-success {
             background: #e9f9ef;
             color: #228c48;
@@ -274,6 +360,8 @@
             margin-bottom: 20px;
             font-size: 13px;
         }
+
+        /* ================= FORM ================= */
 
         .form-group {
             margin-bottom: 20px;
@@ -302,6 +390,8 @@
             margin-top: 6px;
         }
 
+        /* ================= DETAIL ================= */
+
         .detail-profile {
             text-align: center;
             padding-bottom: 25px;
@@ -313,7 +403,7 @@
             width: 85px;
             height: 85px;
             background: #e9f9ef;
-            color: #2db65d;
+            color: var(--green-dark);
             border-radius: 50%;
             display: flex;
             justify-content: center;
@@ -350,32 +440,49 @@
             font-weight: 500;
         }
 
-        @media (max-width: 768px) {
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1000px) {
+            .main {
+                padding: 28px 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
             .sidebar {
                 width: 70px;
-                padding: 20px 8px;
+                padding: 20px 10px;
             }
 
-            .sidebar .logo span,
+            .logo {
+                justify-content: center;
+            }
+
+            .logo span,
             .menu-title,
-            .menu a span {
+            .menu a span,
+            .logout span {
                 display: none;
             }
 
-            .menu a {
+            .menu a,
+            .logout {
                 justify-content: center;
+                padding: 14px 5px;
             }
 
             .main {
                 margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 22px 15px;
             }
 
-            .topbar {
-                padding: 0 15px;
+            .topbar h1 {
+                font-size: 20px;
             }
 
-            .content {
-                padding: 20px 15px;
+            .profile-info {
+                display: none;
             }
 
             .page-heading {
@@ -383,9 +490,17 @@
                 align-items: flex-start;
             }
 
+            .search-form {
+                flex-wrap: wrap;
+            }
+
             .detail-row {
                 flex-direction: column;
                 gap: 8px;
+            }
+
+            .detail-label {
+                width: 100%;
             }
         }
     </style>
@@ -397,13 +512,11 @@
     <aside class="sidebar">
 
         <div class="logo">
-            <div class="logo-icon">
-                <i class="bi bi-calendar-event"></i>
-            </div>
+            <div class="logo-box">e.</div>
             <span>Event Management</span>
         </div>
 
-        <div class="menu-title">MENU</div>
+        <div class="menu-title">MENU UTAMA</div>
 
         <nav class="menu">
 
@@ -417,7 +530,7 @@
             <!-- KELOLA EVENT -->
             <a href="{{ route('admin.events.index') }}"
                class="{{ request()->routeIs('admin.events.*') ? 'active' : '' }}">
-                <i class="bi bi-calendar2"></i>
+                <i class="bi bi-calendar-event"></i>
                 <span>Kelola Event</span>
             </a>
 
@@ -431,7 +544,7 @@
             <!-- DATA SPEAKER -->
             <a href="{{ route('speakers.index') }}"
                class="{{ request()->routeIs('speakers.*') ? 'active' : '' }}">
-                <i class="bi bi-person-badge"></i>
+                <i class="bi bi-mic"></i>
                 <span>Data Speaker</span>
             </a>
 
@@ -444,56 +557,61 @@
 
         </nav>
 
-        <div class="menu-title">LAINNYA</div>
+        <!-- MENU BAWAH -->
+        <div class="sidebar-bottom">
 
-        <nav class="menu">
+            <nav class="menu">
 
-            <!-- PROFILE -->
-            <a href="{{ route('profile.edit') }}"
-               class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                <i class="bi bi-person"></i>
-                <span>Profile</span>
-            </a>
+                <!-- PROFILE -->
+                <a href="{{ route('profile.edit') }}"
+                   class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                    <i class="bi bi-person"></i>
+                    <span>Profile</span>
+                </a>
+
+            </nav>
 
             <!-- LOGOUT -->
-            <a href="{{ route('logout') }}"
-               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                <i class="bi bi-box-arrow-left"></i>
-                <span>Logout</span>
-            </a>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
 
-        </nav>
+                <button type="submit" class="logout">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+            </form>
 
-        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-            @csrf
-        </form>
+        </div>
 
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main">
 
+        <!-- HEADER -->
         <header class="topbar">
 
-            <h2>@yield('top-title', 'Data Peserta')</h2>
+            <div>
+                <h1>@yield('top-title', 'Data Peserta')</h1>
+                <p>@yield('top-description', 'Event Management System')</p>
+            </div>
 
-            <div class="admin-info">
+            <div class="profile">
 
-                <div class="avatar">
-                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                <div class="profile-avatar">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </div>
 
-                <div>
-                    <strong>{{ auth()->user()->name }}</strong>
-                    <p style="font-size:11px;color:#888;margin-top:3px;">
-                        Administrator
-                    </p>
+                <div class="profile-info">
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <span>Administrator</span>
                 </div>
 
             </div>
 
         </header>
 
+        <!-- CONTENT -->
         <section class="content">
             @yield('content')
         </section>
@@ -502,4 +620,3 @@
 
 </body>
 </html>
-
