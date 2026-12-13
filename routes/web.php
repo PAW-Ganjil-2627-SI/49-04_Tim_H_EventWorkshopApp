@@ -18,6 +18,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Endpoint API untuk praktikum deployment
+Route::get('/api/ticket-categories', function () {
+    return TicketCategory::all();
+});
+
 // Redirect dashboard sesuai role user
 Route::get('/dashboard', function () {
     $role = auth()->user()->role;
