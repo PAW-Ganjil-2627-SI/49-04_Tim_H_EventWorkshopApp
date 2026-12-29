@@ -71,23 +71,6 @@ class EventWorkshopSeeder extends Seeder
                 'updated_at' => now(),
             ]
         );
-
-        // =====================================
-        // 5. KATEGORI TIKET
-        // =====================================
-        DB::table('ticket_categories')->updateOrInsert(
-            [
-                'event_id' => $eventId1,
-                'tipe_tiket' => 'Reguler',
-            ],
-            [
-                'harga' => 50000,
-                'kuota' => 100,
-                'benefit' => 'Akses workshop dan sertifikat',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]
-        );
     }
 }
 
