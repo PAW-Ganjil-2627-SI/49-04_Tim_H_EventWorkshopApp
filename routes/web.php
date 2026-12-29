@@ -13,7 +13,6 @@ use App\Models\TicketCategory;
 
 use Illuminate\Support\Facades\Route;
 
-// Halaman awal
 Route::get('/', function () {
     return view('welcome');
 });
@@ -77,7 +76,7 @@ Route::middleware(['auth'])->group(function () {
         ->parameters(['peserta' => 'peserta'])
         ->middleware('role:admin');
 
-    // Modul C - Kategori Tiket
+    // Modul Kategori Tiket
     Route::middleware('role:admin')
         ->prefix('admin')
         ->name('admin.')
@@ -96,7 +95,4 @@ Route::middleware(['auth'])->group(function () {
         ->name('profile.destroy');
 });
 
-// Auth routes
 require __DIR__.'/auth.php';
-
-
